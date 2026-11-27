@@ -1,4 +1,4 @@
-# Taghziyeyar
+# Kaloriyab
 
 A simple, friendly nutrition facts app for foods and drinks. Look up calories, carbohydrates, sugar, protein, fat, fiber and salt, add your own items, and keep a daily food diary. Built as a single-page web app and packaged for Android with Capacitor.
 
@@ -40,7 +40,7 @@ No local Android setup is needed.
 1. Push this repository to GitHub.
 2. Open the **Actions** tab and select **Build APK**.
 3. Click **Run workflow** (it also runs on every push to `main`).
-4. When the run finishes, download the `taghziyeyar-apk` artifact. It contains `app-debug.apk`.
+4. When the run finishes, download the `kaloriyab-apk` artifact. It contains `app-debug.apk`.
 5. Copy the APK to your phone and install it. You may need to allow installing apps from unknown sources.
 
 The result is a debug APK. To publish on an app store, create a signed release build.
@@ -72,3 +72,14 @@ Open `www/index.html` in any modern browser. No build step is required.
 ## License
 
 No license has been chosen yet. Add a `LICENSE` file (for example MIT) if you want others to reuse the code.
+
+## Release signing and store publishing
+
+The workflow always builds a debug APK. If these repository secrets exist, it also builds a signed release APK (`kaloriyab-release.apk`):
+
+- `KEYSTORE_BASE64` (the keystore file encoded as base64)
+- `KEYSTORE_PASSWORD`
+- `KEY_PASSWORD`
+- `KEY_ALIAS`
+
+Always sign updates with the same keystore and the same `appId`. Android only installs an update over an existing app when both match, and this is what keeps user data after an update. The version code is set automatically from the workflow run number. Never commit the keystore to the repository and keep several backups of it.
