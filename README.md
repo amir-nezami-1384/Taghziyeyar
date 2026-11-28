@@ -83,3 +83,11 @@ The workflow always builds a debug APK. If these repository secrets exist, it al
 - `KEY_ALIAS`
 
 Always sign updates with the same keystore and the same `appId`. Android only installs an update over an existing app when both match, and this is what keeps user data after an update. The version code is set automatically from the workflow run number. Never commit the keystore to the repository and keep several backups of it.
+
+## Food data
+
+Built-in foods live in `www/data/foods.json` and are loaded at startup, so the app can ship thousands of items without bloating `index.html`. Every item has a stable `id`. Never change or reuse an id, because favorites and other user data refer to it. See `www/data/README.txt` for the format. To preview in a browser, serve the `www` folder with a local web server, because browsers block `fetch` on `file://` pages.
+
+## Backup files
+
+Settings, then "Save and restore data", can export all user data (custom foods, favorites, diary, goal) to a JSON file and restore from one. On Android it uses the Capacitor Filesystem and Share plugins and opens the system share sheet. In a browser it downloads the file.

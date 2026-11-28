@@ -17,6 +17,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Use Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'EOT'
+          allprojects {
+            buildscript { repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } } }
+            repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } }
+          }
+          EOT
       - run: npm install
       - run: npx cap add android
       - name: Generate app icons (optional)
@@ -29,8 +39,16 @@ jobs:
         run: |
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
-      - name: Build debug and release
-        run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug assembleRelease
+      - name: Build debug and release (with retries)
+        run: |
+          chmod +x android/gradlew
+          cd android
+          for i in 1 2 3; do
+            ./gradlew assembleDebug assembleRelease && exit 0
+            echo "Build failed (attempt $i). Waiting before retry..."
+            sleep 60
+          done
+          exit 1
       - name: Sign release APK
         if: env.HAS_KEY == 'true'
         env:

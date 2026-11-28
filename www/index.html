@@ -105,7 +105,8 @@ label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--mut
 </div></div>
 <div class="ov" id="bov"><div class="sheet" role="dialog" aria-label="ذخیره‌ی اطلاعات" aria-modal="true">
 <h2 style="margin:0;font-size:1.3rem">پشتیبان‌گیری</h2>
-<div class="note">برای ذخیره: «کپی» را بزن و متن را جای امنی نگه دار (مثلاً پیام‌های ذخیره‌شده‌ی تلگرام یا ایمیل). برای بازیابی: متن ذخیره‌شده را در کادر زیر بچسبان و «بازیابی» را بزن.</div>
+<div class="note">پیشنهاد: «ذخیره به‌صورت فایل» را بزنید و فایل را جای امنی نگه دارید (برای اطلاعات زیاد مناسب‌تر است). روش متنی برای حجم کم است. برای ذخیره: «کپی» را بزن و متن را جای امنی نگه دار (مثلاً پیام‌های ذخیره‌شده‌ی تلگرام یا ایمیل). برای بازیابی: متن ذخیره‌شده را در کادر زیر بچسبان و «بازیابی» را بزن.</div>
+<div class="btns"><button class="ok" id="bfile">ذخیره به‌صورت فایل</button><button class="no" id="bpick">بازیابی از فایل</button></div><input type="file" id="bin" accept=".json,application/json,text/plain" hidden>
 <textarea class="f" id="bt" rows="7" aria-label="متن پشتیبان" style="height:auto;padding:10px;direction:ltr;font-size:.8rem"></textarea>
 <div class="note" id="bm" role="status" style="min-height:1.4rem"></div>
 <div class="btns"><button class="ok" id="bcopy">کپی متن پشتیبان</button><button class="no" id="bshare">اشتراک‌گذاری</button></div>
@@ -137,18 +138,13 @@ label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--mut
 
 <script>
 var KEY='foods-custom-v1',SK='text-size-v1';
-var SEED=[
-['سیب قرمز','غذا','گرم',52,14,10,0.3,0,0.2,0,2.4],['نان سنگک','غذا','گرم',270,55,2,9,1.2,1.5,0.3,4],['برنج آبکش‌شده','غذا','گرم',130,28,0,2.7,0,0.3,0.1,0.4],
-['تخم‌مرغ آب‌پز','غذا','گرم',155,1.1,1.1,13,0.4,11,3.3,0],['ماست ساده','غذا','گرم',61,4.7,4.7,3.5,0.1,3.3,2.1,0],['خرما','میان‌وعده','گرم',282,75,63,2.5,0,0.4,0,8],
-['بادام','میان‌وعده','گرم',579,22,4,21,0,50,3.8,12.5],['دوغ','نوشیدنی','میلی‌لیتر',35,3,3,2,0.6,1.2,0.8,0],['شیر کم‌چرب','نوشیدنی','میلی‌لیتر',42,5,5,3.4,0.1,1,0.6,0],
-['نوشابه‌ی کولا','نوشیدنی','میلی‌لیتر',42,11,11,0,0,0,0,0],['آب پرتقال','نوشیدنی','میلی‌لیتر',45,10,8.4,0.7,0,0.2,0,0.2],['چیپس سیب‌زمینی','میان‌وعده','گرم',536,53,0.3,7,1.5,35,3.4,4.8],['کباب کوبیده','غذا','گرم',250,2,0.5,20,1.1,18,7,0.3],['جوجه‌کباب (سینه)','غذا','گرم',165,0,0,28,0.9,5,1.4,0],['قورمه‌سبزی','غذا','گرم',130,6,1.5,9,0.9,8,2.5,2],['قیمه','غذا','گرم',140,8,2,8,0.9,8,2.5,2.5],['فسنجان','غذا','گرم',220,9,6,9,0.7,17,3.5,2],['آش رشته','غذا','گرم',70,10,1.5,3.5,0.8,2,0.5,2.5],['عدسی','غذا','گرم',90,13,1,6,0.8,2,0.3,4],['میرزا قاسمی','غذا','گرم',110,7,4,3,0.8,8,1.5,3],['حلیم','غذا','گرم',150,16,1,8,0.6,6,2,2],['سیب‌زمینی سرخ‌کرده','غذا','گرم',312,41,0.3,3.4,0.8,15,2.3,3.8],['نان لواش','غذا','گرم',275,57,2,9,1.3,1,0.2,2.5],['نان بربری','غذا','گرم',270,50,2,9,1.2,3,0.6,3],['پنیر سفید ایرانی','غذا','گرم',264,4,4,14,2.8,21,15,0],['ماست و خیار','غذا','گرم',50,4,3,2.5,0.5,2,1.3,0.3],['زیتون','میان‌وعده','گرم',145,4,0,1,3.5,15,2,3.3],['گردو','میان‌وعده','گرم',654,14,3,15,0,65,6,6.7],['پسته','میان‌وعده','گرم',560,28,8,20,0,45,5.5,10],['کشمش','میان‌وعده','گرم',299,79,59,3,0,0.5,0.1,3.7],['عسل','میان‌وعده','گرم',304,82,82,0.3,0,0,0,0.2],['موز','غذا','گرم',89,23,12,1.1,0,0.3,0.1,2.6],['هندوانه','غذا','گرم',30,7.6,6.2,0.6,0,0.2,0,0.4],['آب انار','نوشیدنی','میلی‌لیتر',54,13,12,0.2,0,0.3,0,0.1],['چای (بدون شکر)','نوشیدنی','میلی‌لیتر',1,0.3,0,0,0,0,0,0]
-].map(function(a,i){return{id:'s'+i,n:a[0],c:a[1],u:a[2],k:a[3],cb:a[4],s:a[5],p:a[6],na:a[7],fat:a[8],sat:a[9],fib:a[10],custom:false}});
+var SEED=[];
 var ROWS=[['کالری','k','کیلوکالری',0,2000],['چربی کل','fat','گرم',0,70],['چربی اشباع','sat','گرم',1,20],['کربوهیدرات','cb','گرم',0,260],['قند','s','گرم',1,90],['فیبر','fib','گرم',1,25],['پروتئین','p','گرم',0,50],['نمک','na','گرم',0,6],['سدیم','sod','میلی‌گرم',1,2400]];
 var custom=[];try{custom=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){custom=[]}
 var cat='همه',cur=null,$=function(i){return document.getElementById(i)};
 var FV='★ علاقه‌مندی‌ها',FK='favs-v1',favs=[];try{favs=JSON.parse(localStorage.getItem(FK)||'[]')}catch(e){favs=[]}
 function fsave(){try{localStorage.setItem(FK,JSON.stringify(favs))}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){}}
+function save(){if(!IDB){try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){}return}var m=new Map();custom.forEach(function(f){m.set(f.id,f)});shC=idbSync('custom',m,shC)}
 function fa(n){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1})}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function all(){return custom.concat(SEED)}
@@ -158,8 +154,8 @@ document.querySelector('.sz').onclick=function(e){var s=e.target.getAttribute('d
 function render(){
  var cats=['همه','غذا','نوشیدنی','میان‌وعده'];
  cats.splice(2,0,'میوه');cats.push(FV);$('chips').innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join('');
- var q=$('q').value.trim();
- var items=all().filter(function(f){return(cat==='همه'||f.c===cat||cat===FV)&&(cat!==FV||favs.indexOf(f.id)>-1)&&nz(f.n).indexOf(nz(q))>-1});
+ var q=$('q').value.trim(),nq=nz(q);
+ var items=all().filter(function(f){return(cat==='همه'||f.c===cat||cat===FV)&&(cat!==FV||favs.indexOf(f.id)>-1)&&key(f).indexOf(nq)>-1});LT=items.length;items=items.slice(0,LIM);
  $('list').innerHTML=items.length?items.map(function(f){
   var fv=favs.indexOf(f.id)>-1;return '<div class="item"><button class="card" data-id="'+f.id+'"><div class="row"><div><div class="name">'+esc(f.n)+'</div><div class="sub">هر ۱۰۰ '+f.u+(f.custom?' · افزوده‌ی شما':'')+'</div></div><div class="kcal"><b>'+fa(f.k)+'</b><span>کیلوکالری</span></div></div></button><button class="plus" data-q="'+f.id+'" aria-label="افزودن '+esc(f.n)+' به امروز">+</button><button class="star" data-fav="'+f.id+'" aria-pressed="'+fv+'" aria-label="مورد علاقه: '+esc(f.n)+'">'+(fv?'★':'☆')+'</button></div>'}).join(''):'<div class="empty">چیزی پیدا نشد. می‌توانید خودتان اضافه کنید.'+(q?'<br><button class="nf" id="nfadd">افزودن «'+esc(q)+'»</button>':'')+'</div>';
 }
@@ -190,9 +186,9 @@ $('det').onclick=function(e){
 };
 $('dov').onclick=function(e){if(e.target===$('dov'))$('dov').classList.remove('show')};
 document.onkeydown=function(e){if(e.key==='Escape'){$('dov').classList.remove('show');$('ov').classList.remove('show')}};
-$('q').oninput=render;
-$('chips').onclick=function(e){var c=e.target.getAttribute('data-c');if(c){cat=c;render()}};
-$('list').onclick=function(e){var pb=e.target.closest('.plus');if(pb){quickAdd(pb.getAttribute('data-q'));return}if(e.target.id==='nfadd'){var nm=$('q').value.trim();editId=null;$('ft').textContent='خوراکی جدید';$('form').reset();$('fn').value=nm;show(true);return}var sb=e.target.closest('.star');if(sb){var id=sb.getAttribute('data-fav'),i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);fsave();render();var nb=document.querySelector('[data-fav="'+id+'"]');if(nb)nb.focus();return}var el=e.target.closest('.card');if(el)openDet(el.getAttribute('data-id'))};
+$('q').oninput=function(){LIM=60;render()};
+$('chips').onclick=function(e){var c=e.target.getAttribute('data-c');if(c){cat=c;LIM=60;render()}};
+$('list').onclick=function(e){if(e.target.id==='more'){LIM+=60;render();return}var pb=e.target.closest('.plus');if(pb){quickAdd(pb.getAttribute('data-q'));return}if(e.target.id==='nfadd'){var nm=$('q').value.trim();editId=null;$('ft').textContent='خوراکی جدید';$('form').reset();$('fn').value=nm;show(true);return}var sb=e.target.closest('.star');if(sb){var id=sb.getAttribute('data-fav'),i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);fsave();render();var nb=document.querySelector('[data-fav="'+id+'"]');if(nb)nb.focus();return}var el=e.target.closest('.card');if(el)openDet(el.getAttribute('data-id'))};
 function num(v){v=String(v||'').trim().replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[٫,٬]/g,'.');if(v==='')return 0;var n=Number(v);return isFinite(n)&&n>=0?n:NaN}
 function show(b){$('ov').classList.toggle('show',b);if(b){$('err').textContent='';$('fn').focus()}}
 $('add').onclick=function(){editId=null;$('ft').textContent='خوراکی جدید';$('form').reset();show(true)};
@@ -208,7 +204,7 @@ $('form').onsubmit=function(e){
 };
 var DK='diary-v1',diary={},off=0,tab='foods';
 try{diary=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){diary={}}
-function dsave(){tsum();try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){}}
+function dsave(){tsum();if(IDB){var m=new Map();Object.keys(diary).forEach(function(k){if(diary[k].length)m.set(k,diary[k])});shD=idbSync('diary',m,shD)}else{try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){}}}
 function dkey(o){var d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 var B=[['کالری','k','کیلوکالری',2000],['کربوهیدرات','cb','گرم',260,1],['قند','s','گرم',90],['پروتئین','p','گرم',50,1],['چربی','fat','گرم',70],['نمک','na','گرم',6]];
 function renderDia(){
@@ -242,13 +238,13 @@ function grams(){var a=num($('am').value);if(isNaN(a)||a<=0)return 0;return a*un
 $('det').onchange=function(e){if(e.target.id==='um'){$('am').value=e.target.value==='0'?'100':'1';upd();rb()}};
 function bk(){return JSON.stringify({app:'taghziyeyar',v:1,custom:custom,favs:favs,diary:diary,goal:GOAL})}
 var armed=false,RL='بازیابی از متن بالا',CM='کپی شد ✓ حالا آن را جای امنی نگه دارید.';
-function openBk(){$('bt').value=bk();$('bm').textContent='';armed=false;$('brest').textContent=RL;$('bov').classList.add('show');$('bcopy').focus()}
+function openBk(){var s0=bk();if(s0.length>BIG){$('bt').value='';$('bm').textContent='حجم اطلاعات زیاد است. از «ذخیره به‌صورت فایل» استفاده کنید.'}else{$('bt').value=s0;$('bm').textContent=''}armed=false;$('brest').textContent=RL;$('bov').classList.add('show');$('bcopy').focus()}
 function closeBk(){$('bov').classList.remove('show')}
 function fbCopy(){var t=$('bt');t.select();try{if(document.execCommand('copy')){$('bm').textContent=CM;return}}catch(e){}$('bm').textContent='کپی خودکار ممکن نشد. متن را با لمس طولانی انتخاب و کپی کنید.'}
 $('bk').onclick=openBk;$('bclose').onclick=closeBk;
 $('bov').onclick=function(e){if(e.target===$('bov'))closeBk()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBk()});
-$('bcopy').onclick=function(){var s=bk();$('bt').value=s;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){$('bm').textContent=CM},fbCopy)}else fbCopy()};
+$('bcopy').onclick=function(){var s=bk();if(s.length>BIG){$('bm').textContent='حجم اطلاعات برای کپی زیاد است. از «ذخیره به‌صورت فایل» استفاده کنید.';return}$('bt').value=s;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){$('bm').textContent=CM},fbCopy)}else fbCopy()};
 if(navigator.share){$('bshare').onclick=function(){navigator.share({title:'پشتیبان کالری‌یاب',text:bk()}).catch(function(){})}}else{$('bshare').style.display='none'}
 function applyBk(s){
  var o;try{o=JSON.parse(s)}catch(e){return 'متن پشتیبان معتبر نیست.'}
@@ -294,9 +290,51 @@ $('ecancel').onclick=function(){$('eov').classList.remove('show')};
 $('eov').onclick=function(ev){if(ev.target===$('eov'))$('eov').classList.remove('show')};
 $('esave').onclick=function(){var e=(diary[dkey(off)]||[])[eix];if(!e)return;var us=unitsOf(e),j=Number($('eu').value),q=num($('ea').value),a=q*us[j][1];if(isNaN(q)||q<=0||!a){$('eer').textContent='مقدار را درست وارد کنید.';$('ea').focus();return}var s=e.amt>0?a/e.amt:1;['k','cb','s','p','na','fat','sat','fib'].forEach(function(x){e[x]=(e[x]||0)*s});e.amt=a;e.lbl=fa(q)+' '+us[j][0];dsave();renderDia();$('eov').classList.remove('show')};
 $('gsave').onclick=function(){var g=num($('goal').value);if(isNaN(g)||g<800||g>6000){$('gm2').textContent='عددی بین ۸۰۰ تا ۶۰۰۰ وارد کنید.';return}GOAL=Math.round(g);ROWS[0][4]=GOAL;try{localStorage.setItem('goal-v1',GOAL)}catch(e){}tsum();if(tab==='dia')renderDia();$('gm2').textContent='ذخیره شد ✓'};
+var IDB=null,shC=new Map(),shD=new Map(),TXS=[],LIM=60,LT=0,nk=new WeakMap(),dbWarn=false;
+function key(f){var k=nk.get(f);if(k===undefined){k=nz(f.n);nk.set(f,k)}return k}
+function idbOpen(){return new Promise(function(res,rej){var r=indexedDB.open('kaloriyab-db',1);r.onupgradeneeded=function(){r.result.createObjectStore('custom',{keyPath:'id'});r.result.createObjectStore('diary')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function idbAll(st){return new Promise(function(res,rej){var out=[],q=IDB.transaction(st).objectStore(st).openCursor();q.onsuccess=function(){var c=q.result;if(c){out.push([c.key,c.value]);c.continue()}else res(out)};q.onerror=function(){rej(q.error)}})}
+function idbSync(st,cur,sh){var tx=IDB.transaction(st,'readwrite'),os=tx.objectStore(st),nsh=new Map();
+ cur.forEach(function(v,k){var s=JSON.stringify(v);nsh.set(k,s);if(sh.get(k)!==s){if(st==='diary')os.put(v,k);else os.put(v)}});
+ sh.forEach(function(s,k){if(!nsh.has(k))os.delete(k)});
+ var p=new Promise(function(res,rej){tx.oncomplete=res;tx.onerror=tx.onabort=function(){if(!dbWarn){dbWarn=true;snack('ذخیره‌ی اطلاعات با خطا روبه‌رو شد. حافظه‌ی گوشی را بررسی کنید.')}rej()}});
+ p.catch(function(){});TXS.push(p);if(TXS.length>4)TXS.shift();return nsh}
+var _r=render;render=function(){_r();if(LT>LIM)$('list').insertAdjacentHTML('beforeend','<button class="nf" id="more" style="width:100%">نمایش بیشتر ('+fa(LT-LIM)+' مورد دیگر)</button>')};
+function loadFoods(){return window.FOODS_INLINE?Promise.resolve(window.FOODS_INLINE):fetch('data/foods.json').then(function(r){if(!r.ok)throw 0;return r.json()})}
+function initDB(){
+ var go=function(){loadFoods().then(function(d){SEED=(d.items||[]).filter(function(f){return f&&f.id&&f.n}).map(function(f){f.custom=false;return f});render();tsum()}).catch(function(){SEED=[];render();tsum();snack('بارگذاری خوراکی‌های آماده ممکن نشد. برنامه را دوباره باز کنید.')})};
+ if(!window.indexedDB){go();return}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ idbOpen().then(function(d){IDB=d;return Promise.all([idbAll('custom'),idbAll('diary')])}).then(function(r){
+  if(r[0].length||r[1].length){
+   custom=r[0].map(function(x){return x[1]});diary={};r[1].forEach(function(x){diary[x[0]]=x[1]});
+   shC=new Map();custom.forEach(function(f){shC.set(f.id,JSON.stringify(f))});
+   shD=new Map();Object.keys(diary).forEach(function(k){shD.set(k,JSON.stringify(diary[k]))});
+  }else{
+   TXS=[];save();dsave();
+   Promise.all(TXS).then(function(){try{localStorage.removeItem(KEY);localStorage.removeItem(DK)}catch(e){}}).catch(function(){});
+  }
+  go()
+ }).catch(function(){IDB=null;go()})
+}
+var BIG=200000,CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+function bname(){var d=new Date();return 'kaloriyab-backup-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json'}
+function exportFile(){
+ var s=bk(),n=bname();$('bm').textContent='در حال آماده‌سازی…';
+ if(NATIVE){
+  var FS=CAP.registerPlugin('Filesystem'),SH=CAP.registerPlugin('Share');
+  FS.writeFile({path:n,data:s,directory:'CACHE',encoding:'utf8'}).then(function(r){return SH.share({title:'پشتیبان کالری‌یاب',dialogTitle:'ذخیره‌ی پشتیبان',url:r.uri})}).then(function(){$('bm').textContent='فایل پشتیبان آماده شد ✓ آن را جای امنی ذخیره کنید.'}).catch(function(e){var m=String(e&&e.message||e);$('bm').textContent=/cancel/i.test(m)?'':'ذخیره‌ی فایل ممکن نشد.'});
+ }else{
+  var u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  $('bm').textContent='فایل پشتیبان ساخته شد ✓ آن را جای امنی نگه دارید.';
+ }
+}
+$('bfile').onclick=exportFile;
+$('bpick').onclick=function(){$('bin').value='';$('bin').click()};
+$('bin').onchange=function(){var f=this.files&&this.files[0];if(!f)return;if(!confirm('اطلاعات فعلی با محتوای این فایل جایگزین می‌شود. ادامه می‌دهید؟'))return;var rd=new FileReader();rd.onload=function(){var er=applyBk(String(rd.result));$('bm').textContent=er||'بازیابی شد ✓'};rd.onerror=function(){$('bm').textContent='خواندن فایل ممکن نشد.'};rd.readAsText(f)};
 var editId=null;
 function openEdit(id){var f=custom.filter(function(x){return x.id===id})[0];if(!f)return;editId=id;$('ft').textContent='ویرایش خوراکی';$('form').reset();$('fn').value=f.n;$('fc').value=f.c;$('fu').value=f.u;var m={fk:'k',fcb:'cb',fs:'s',fp:'p',fna:'na',ffat:'fat',fsat:'sat',ffib:'fib'};for(var i in m)$(i).value=f[m[i]]||0;$('fpw').value=f.pw||'';show(true)}
-render();
+initDB();
 </script>
 </body>
 </html>
