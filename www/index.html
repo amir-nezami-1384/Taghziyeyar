@@ -167,6 +167,11 @@ button:active:not(:disabled){transform:scale(.97)}.mx:active{transform:translate
 .rf{position:sticky;bottom:0;background:var(--bg);padding-top:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 16px -10px rgba(0,0,0,.18);margin-top:4px}
 .rsum{display:flex;gap:10px}.rs1{flex:1;background:var(--chip);border-radius:16px;padding:8px 12px;display:flex;flex-direction:column}.rs1 b{font-size:1.6rem;line-height:1.1;color:var(--accent)}.rs1 span{font-size:.8rem;color:var(--muted)}
 .rmac{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.rmac i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}.rw{color:var(--danger)}
+.rp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rpf{display:flex;flex-direction:column;gap:4px;min-width:0}.rpf>span{font-size:.78rem;color:var(--muted);font-weight:600}
+.rpi{position:relative;display:flex;align-items:center}.rpi .f{width:100%;height:44px;text-align:center;border-radius:14px;background:var(--chip);border-color:transparent;padding:0 18px 0 8px}
+.rpi em{position:absolute;inset-inline-end:8px;font-style:normal;font-size:.72rem;color:var(--muted);pointer-events:none}
+.stp2{background:var(--chip);border-radius:14px;overflow:hidden}.stp2 .f{background:none;border:0;padding:0;height:44px;min-width:0;flex:1}.stp2 button{flex:none;width:32px;height:44px;border:0;background:none;color:var(--accent);font-size:1.3rem;font-weight:700}
+.rph{font-size:.78rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -217,10 +222,13 @@ button:active:not(:disabled){transform:scale(.97)}.mx:active{transform:translate
 <div class="sl">مواد</div>
 <div class="sbx"><span aria-hidden="true">🔍</span><input class="f" id="rq" type="search" placeholder="جستجوی ماده؛ مثلاً پیاز" aria-label="جستجوی ماده" autocomplete="off"></div>
 <div class="sg" id="rsg"></div><div id="rcl"></div>
-<div class="sl">وزن و پرس <small>اختیاری</small></div>
-<div class="two"><label class="fl"><span class="lt">وزن نهایی غذای پخته</span><span class="ig"><input class="f" id="rfn" inputmode="decimal" placeholder="خودکار" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">تعداد پرس</span><input class="f" id="rsv" inputmode="decimal" value="1"></label></div>
-<label class="fl"><span class="lt">نمک افزوده</span><span class="ig"><input class="f" id="rsa" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label>
-<div class="note">اگر وزن نهایی را نمی‌دانید خالی بگذارید. برای غذاهایی که آب می‌کشند (برنج، آش) یا آب از دست می‌دهند، وزن نهایی را بنویسید.</div>
+<div class="sl">وزن و پرس</div>
+<div class="rp">
+<label class="rpf"><span>وزن نهایی</span><div class="rpi"><input class="f" id="rfn" inputmode="decimal" placeholder="خودکار" aria-label="وزن نهایی به گرم"><em>g</em></div></label>
+<div class="rpf"><span>تعداد پرس</span><div class="rpi stp2"><button type="button" id="rsm" aria-label="کم کردن پرس">−</button><input class="f" id="rsv" inputmode="decimal" value="1" aria-label="تعداد پرس"><button type="button" id="rsp" aria-label="زیاد کردن پرس">+</button></div></div>
+<label class="rpf"><span>نمک افزوده</span><div class="rpi"><input class="f" id="rsa" inputmode="decimal" placeholder="۰" aria-label="نمک افزوده به گرم"><em>g</em></div></label>
+</div>
+<div class="rph">اگر وزن نهایی خالی باشد، جمع وزن مواد حساب می‌شود.</div>
 <div class="note rw" id="rwarn"></div>
 <div class="rf"><div id="rres"></div><div class="err" id="rerr" role="alert"></div>
 <div class="btns"><button type="button" class="no" id="rcancel">انصراف</button><button type="button" class="ok" id="rsave">ذخیره‌ی غذا</button></div></div>
@@ -637,6 +645,8 @@ $('mov').addEventListener('click',function(e){var b=e.target.closest('[data-a]')
 function chipsSync(){[].forEach.call($('rcc').children,function(b){b.classList.toggle('on',b.getAttribute('data-cv')===$('rc2').value)})}
 var _or=openRc;openRc=function(f){_or(f);chipsSync()};
 $('rcc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('rc2').value=b.getAttribute('data-cv');chipsSync()});
+function rsStep(d){var v=Math.max(1,(num($('rsv').value)||1)+d);$('rsv').value=String(Math.round(v*10)/10);if(RCS)rcShow()}
+$('rsm').onclick=function(){rsStep(-1)};$('rsp').onclick=function(){rsStep(1)};
 var editId=null;
 function openEdit(id){var f=custom.filter(function(x){return x.id===id})[0];if(!f)return;editId=id;$('ft').textContent='ویرایش خوراکی';$('form').reset();$('fn').value=f.n;$('fc').value=f.c;$('fu').value=f.u;var m={fk:'k',fcb:'cb',fs:'s',fp:'p',fna:'na',ffat:'fat',fsat:'sat',ffib:'fib'};for(var i in m)$(i).value=f[m[i]]||0;$('fpw').value=f.pw||'';show(true)}
 initDB();
