@@ -91,3 +91,20 @@ Built-in foods live in `www/data/foods.json` and are loaded at startup, so the a
 ## Backup files
 
 Settings, then "Save and restore data", can export all user data (custom foods, favorites, diary, goal) to a JSON file and restore from one. On Android it uses the Capacitor Filesystem and Share plugins and opens the system share sheet. In a browser it downloads the file.
+
+
+### Data sources
+
+About 100 generic foods come from USDA FoodData Central (SR Legacy, public domain / CC0). Source: U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. fdc.nal.usda.gov. Each item keeps its FDC id in `src`. Iranian dishes are calculated from typical home recipes using USDA ingredient data and an estimated final cooked weight, so their values are approximate and are marked as such in `src`.
+
+## Display modes
+
+Settings, then "Display mode", switches between two looks: Modern (default) and Classic. Classic uses four bottom tabs (Foods, Today, Favorites, Settings), emoji icons on food cards, a heart for favorites, two summary cards and a 7-day chart on the Today page. The choice is stored on the device.
+
+## Recipe calculator
+
+On the Foods screen, "Build a dish from a recipe" lets the user search ingredients, enter amounts (grams, spoons, bowls, glasses or pieces), the final cooked weight, the number of servings and any added salt. The app shows values per 100 g and per serving and saves the dish as a custom food that can be edited later. Ingredient values are copied into the recipe when it is saved, so later changes to a food do not alter old recipes. Recipes are included in backups.
+
+## Add menu, meals, water and weight
+
+The floating "+" button opens a circular menu: weight, water, "build from a recipe", the four meals (breakfast, lunch, dinner, snack) and "new food". Choosing a meal opens an add sheet with quick entry (calories only), a search box, tabs (all, favorites, frequent, mine) and an accordion grouped by food type. Each diary entry stores its meal; the Today page groups entries by meal with subtotals and shows a water counter (glasses) and a weight log. Water and weight are stored in `localStorage` and included in backups.
