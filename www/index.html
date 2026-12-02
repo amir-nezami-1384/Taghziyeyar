@@ -182,6 +182,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .mn{align-items:stretch;overflow-y:auto}.mn .mg{margin:auto}.mx{position:fixed}
 .mrow{display:flex;gap:8px;flex-wrap:wrap}.mrow button{flex:1;min-height:44px;border:0;border-radius:14px;background:var(--chip);color:var(--text);font-weight:600;padding:0 10px}
 @media (max-width:360px){.mi i{width:72px;height:72px;font-size:2rem}.hk b{font-size:2.1rem}.mg{gap:16px 4px}main{padding-inline:14px}}
+.kcf .f{height:58px;font-size:1.5rem;font-weight:800;text-align:center;border-radius:16px;background:var(--chip);border-color:transparent;padding-inline-end:52px}.kcf .ig em{inset-inline-end:14px}
+.more summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary small{font-weight:400;color:var(--muted)}.more summary::after{content:" \2304"}.more[open] summary::after{content:" \2303"}.more .rp{margin-top:10px}
+.nfh .x{margin-inline-start:auto;background:rgba(255,255,255,.25);color:inherit;flex:none}
+.dctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dctl select.f{height:44px;border-radius:14px;background:var(--chip);border-color:transparent;flex:1;min-width:110px}
+.dmc button{min-height:40px;padding:0 12px;font-size:.88rem}
+.dfoot .btns .ok{flex:1 1 100%;order:-1}.dfoot .btns .no,.dfoot .btns .dng{min-height:44px}
 </style>
 </head>
 <body>
@@ -269,18 +275,19 @@ html,body{max-width:100%;overflow-x:hidden}
 </div></div>
 <div class="ov" id="ov">
 <form class="sheet" id="form" role="dialog" aria-modal="true" aria-labelledby="ft" novalidate>
-<div class="fh"><h2 id="ft" style="margin:0;font-size:1.3rem">خوراکی جدید</h2><button type="button" class="x" id="fx" aria-label="بستن">✕</button></div>
-<div class="fs"><div class="st">اطلاعات اصلی</div>
-<label class="fl"><span class="lt">نام خوراکی <b class="rq" aria-hidden="true">*</b></span><input class="f" id="fn" autocomplete="off" placeholder="مثلاً: زرشک‌پلو با مرغ"></label>
-<div class="two"><label class="fl"><span class="lt">دسته</span><select class="f" id="fc"><option>غذا</option><option>میوه</option><option>نوشیدنی</option><option>میان‌وعده</option></select></label>
-<label class="fl"><span class="lt">واحد</span><select class="f" id="fu"><option>گرم</option><option>میلی‌لیتر</option></select></label></div></div>
-<div class="fs"><div class="st">ارزش غذایی <small id="fhint"></small></div>
-<div class="two"><label class="fl"><span class="lt">کالری <b class="rq" aria-hidden="true">*</b></span><span class="ig"><input class="f" id="fk" inputmode="decimal" placeholder="۰" autocomplete="off"><em>kcal</em></span></label><label class="fl"><span class="lt">کربوهیدرات</span><span class="ig"><input class="f" id="fcb" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">پروتئین</span><span class="ig"><input class="f" id="fp" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">چربی کل</span><span class="ig"><input class="f" id="ffat" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label></div></div>
-<div class="fs"><div class="st">جزئیات بیشتر <small>اختیاری</small></div>
-<div class="two"><label class="fl"><span class="lt">قند</span><span class="ig"><input class="f" id="fs" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">چربی اشباع</span><span class="ig"><input class="f" id="fsat" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">فیبر</span><span class="ig"><input class="f" id="ffib" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label><label class="fl"><span class="lt">نمک</span><span class="ig"><input class="f" id="fna" inputmode="decimal" placeholder="۰" autocomplete="off"><em>g</em></span></label></div>
-<label class="fl"><span class="lt">وزن یک عدد (برای گزینه‌ی «عدد»)</span><span class="ig"><input class="f" id="fpw" inputmode="decimal" placeholder=" " autocomplete="off"><em>g</em></span></label></div>
-<div class="err" id="err" role="alert"></div>
-<div class="btns stk"><button type="button" class="no" id="cancel">انصراف</button><button type="submit" class="ok">ذخیره‌ی خوراکی</button></div>
+<div class="rh"><div class="rhb" aria-hidden="true">➕</div><div class="rht"><h2 id="ft">خوراکی جدید</h2><div class="note">مقدارها برای هر ۱۰۰ گرم یا ۱۰۰ میلی‌لیتر</div></div><button type="button" class="x" id="fx" aria-label="بستن">✕</button></div>
+<input class="f nmi" id="fn" autocomplete="off" placeholder="اسم خوراکی (الزامی)" aria-label="نام خوراکی">
+<div class="cc" id="fcc" role="radiogroup" aria-label="دسته"><button type="button" data-cv="غذا">🍽️ غذا</button><button type="button" data-cv="میوه">🍎 میوه</button><button type="button" data-cv="نوشیدنی">🥤 نوشیدنی</button><button type="button" data-cv="میان‌وعده">🥜 میان‌وعده</button></div>
+<select id="fc" style="display:none" tabindex="-1"><option>غذا</option><option>میوه</option><option>نوشیدنی</option><option>میان‌وعده</option></select>
+<div class="seg" id="fus" role="radiogroup" aria-label="واحد"><button type="button" data-uv="گرم">گرم</button><button type="button" data-uv="میلی‌لیتر">میلی‌لیتر</button></div>
+<select id="fu" style="display:none" tabindex="-1"><option>گرم</option><option>میلی‌لیتر</option></select>
+<div class="sl">ارزش غذایی <small id="fhint"></small></div>
+<label class="fl kcf"><span class="lt">کالری <b class="rq" aria-hidden="true">*</b></span><span class="ig"><input class="f" id="fk" inputmode="decimal" placeholder="۰" autocomplete="off"><em>kcal</em></span></label>
+<div class="rp"><label class="rpf"><span>کربوهیدرات</span><div class="rpi"><input class="f" id="fcb" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="کربوهیدرات"><em>g</em></div></label><label class="rpf"><span>پروتئین</span><div class="rpi"><input class="f" id="fp" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="پروتئین"><em>g</em></div></label><label class="rpf"><span>چربی</span><div class="rpi"><input class="f" id="ffat" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="چربی"><em>g</em></div></label></div>
+<details class="more" id="fmore"><summary>جزئیات بیشتر <small>اختیاری</small></summary>
+<div class="rp"><label class="rpf"><span>قند</span><div class="rpi"><input class="f" id="fs" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="قند"><em>g</em></div></label><label class="rpf"><span>چربی اشباع</span><div class="rpi"><input class="f" id="fsat" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="چربی اشباع"><em>g</em></div></label><label class="rpf"><span>فیبر</span><div class="rpi"><input class="f" id="ffib" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="فیبر"><em>g</em></div></label></div>
+<div class="rp"><label class="rpf"><span>نمک</span><div class="rpi"><input class="f" id="fna" inputmode="decimal" placeholder="۰" autocomplete="off" aria-label="نمک"><em>g</em></div></label><label class="rpf"><span>وزن یک عدد</span><div class="rpi"><input class="f" id="fpw" inputmode="decimal" placeholder=" " autocomplete="off" aria-label="وزن یک عدد"><em>g</em></div></label></div></details>
+<div class="rf"><div class="err" id="err" role="alert"></div><div class="btns"><button type="button" class="no" id="cancel">انصراف</button><button type="submit" class="ok">ذخیره‌ی خوراکی</button></div></div>
 </form>
 </div>
 
@@ -321,10 +328,9 @@ function table(f,a){
 function openDet(id){
  cur=all().filter(function(f){return f.id===id})[0];if(!cur)return;
  var f=cur;
- $('det').innerHTML='<div class="nf"><div class="nfh"><div class="nfe" aria-hidden="true">'+emo(f)+'</div><div><h2 dir="auto">'+esc(f.n)+'</h2>'+(f.en&&f.en!==f.n?'<div class="note" dir="ltr">'+esc(f.en)+'</div>':'')+'<div class="note">'+(f.src?'منبع: '+esc(f.src):'')+'</div></div></div><div class="nfb"><div class="amt"><label for="am" style="flex-direction:row;align-items:center">مقدار:</label><input class="f" id="am" inputmode="decimal" value="'+fa(100).replace(/٬/g,'')+'">'+unitSel(f)+'<span id="gm" class="note"></span></div><div class="note">تبدیل قاشق، کاسه و لیوان به گرم تقریبی است.</div>'+mealSel()+'<div class="hero"><div class="hk"><span>کالری</span><b id="kc"></b><span>کیلوکالری</span></div><div class="hg" id="hg"></div></div><div id="tb"></div></div></div>'+
- '<div class="note" id="dnn">درصد نیاز روزانه بر پایه‌ی رژیم ۲۰۰۰ کیلوکالری است و فقط برای راهنمایی کلی می‌باشد.</div>'+
- '<div class="btns">'+(f.custom?'<button class="no" data-edit="'+f.id+'">ویرایش</button><button class="dng" data-del="'+f.id+'">حذف</button>':'')+'<button class="ok" id="addday">+ افزودن به امروز</button><button class="no" id="close">بستن</button></div>';
- upd();$('dnn').textContent='درصد کالری بر پایه‌ی هدف '+fa(GOAL)+' کیلوکالری شما و بقیه بر پایه‌ی مقدارهای مرجع روزانه است. این اعداد فقط برای راهنمایی کلی است.';if(f.nd&&f.nd.length)$('dnn').textContent+=' علامت «—» یعنی مقدار این مورد در منبع داده موجود نیست.';$('dm').value=CURMEAL||autoMeal();$('dov').classList.add('show');$('close').focus();
+ $('det').innerHTML='<div class="nf"><div class="nfh"><div class="nfe" aria-hidden="true">'+emo(f)+'</div><div><h2 dir="auto">'+esc(f.n)+'</h2>'+(f.en&&f.en!==f.n?'<div class="note" dir="ltr">'+esc(f.en)+'</div>':'')+'<div class="note">'+(f.src?'منبع: '+esc(f.src):'')+'</div></div><button type="button" class="x" id="close" aria-label="بستن">✕</button></div><div class="nfb"><div class="hero"><div class="hk"><span>کالری</span><b id="kc"></b><span>کیلوکالری</span></div><div class="hg" id="hg"></div></div><div id="tb"></div><div class="note" id="dnn"></div></div></div>'+
+ '<div class="rf dfoot"><div class="dctl"><div class="stp"><button type="button" id="dms" aria-label="کم کردن">−</button><input class="f" id="am" inputmode="decimal" value="'+fa(100).replace(/٬/g,'')+'" aria-label="مقدار"><button type="button" id="dps" aria-label="زیاد کردن">+</button></div>'+unitSel(f)+'<span id="gm" class="note"></span></div>'+mealSel()+'<div class="btns"><button type="button" class="ok" id="addday">+ افزودن</button>'+(f.custom?'<button type="button" class="no" data-edit="'+f.id+'">ویرایش</button><button type="button" class="dng" data-del="'+f.id+'">حذف</button>':'')+'</div></div>';
+ upd();$('dnn').textContent='درصد کالری بر پایه‌ی هدف '+fa(GOAL)+' کیلوکالری شما و بقیه بر پایه‌ی مقدارهای مرجع روزانه است. تبدیل قاشق، کاسه و لیوان به گرم تقریبی است.';if(f.nd&&f.nd.length)$('dnn').textContent+=' علامت «—» یعنی مقدار این مورد در منبع داده موجود نیست.';$('dm').value=CURMEAL||autoMeal();rb();$('dov').classList.add('show');$('close').focus();
 }
 function upd(){var a=grams(),i=Number($('um').value);$('gm').textContent=i?'≈ '+fa(a)+' '+cur.u:'';$('tb').innerHTML=table(cur,a);$('kc').textContent=fa(cur.k*a/100);$('hg').textContent=fa(Math.round(cur.k*a/100/GOAL*100))+'٪ از هدف روزانه'}
 $('det').oninput=function(e){if(e.target.id==='am'){upd();rb()}};
@@ -332,7 +338,7 @@ $('det').onclick=function(e){
  var ed=e.target.getAttribute('data-edit');if(ed){$('dov').classList.remove('show');openEdit(ed);return}var d=e.target.getAttribute('data-del');
  if(d){var rm=custom.filter(function(f){return f.id===d})[0];custom=custom.filter(function(f){return f.id!==d});favs=favs.filter(function(x){return x!==d});save();fsave();$('dov').classList.remove('show');render();snack('خوراکی حذف شد.',function(){if(rm){custom.unshift(rm);save();render()}})}
  if(e.target.id==='close')$('dov').classList.remove('show');
- if(e.target.id==='addday'){var a=grams();if(a<=0){$('am').focus();return}var q0=num($('am').value),ui=Number($('um').value),m=a/100,k=dkey(0),en={name:cur.n,u:cur.u,amt:a,lbl:fa(q0)+' '+unitsOf(cur)[ui][0],pw:cur.pw||PW[cur.id]||0,meal:$('dm').value};['k','cb','s','p','na','fat','sat','fib'].forEach(function(x){en[x]=(cur[x]||0)*m});(diary[k]=diary[k]||[]).push(en);dsave();e.target.textContent='✓ به امروز اضافه شد';e.target.disabled=true;if(tab==='dia')renderDia()}
+ if(e.target.id==='addday'){var a=grams();if(a<=0){$('am').focus();return}var q0=num($('am').value),ui=Number($('um').value),m=a/100,k=dkey(0),en={name:cur.n,u:cur.u,amt:a,lbl:fa(q0)+' '+unitsOf(cur)[ui][0],pw:cur.pw||PW[cur.id]||0,meal:$('dm').value};['k','cb','s','p','na','fat','sat','fib'].forEach(function(x){en[x]=(cur[x]||0)*m});(diary[k]=diary[k]||[]).push(en);dsave();e.target.textContent='✓ به '+$('dm').value+' اضافه شد';e.target.disabled=true;if(tab==='dia')renderDia()}
 };
 $('dov').onclick=function(e){if(e.target===$('dov'))$('dov').classList.remove('show')};
 document.onkeydown=function(e){if(e.key==='Escape'){$('dov').classList.remove('show');$('ov').classList.remove('show')}};
@@ -417,7 +423,7 @@ var GOAL=2000;try{var gv=+localStorage.getItem('goal-v1');if(gv>=800&&gv<=6000)G
 SEED.forEach(function(f){if(['s0','s31','s32'].indexOf(f.id)>-1)f.c='میوه'});
 var opn=null,lastB=null;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&!document.querySelector('.ov.show'))lastB=b},true);
 var sbT;function snack(m,u){var s=$('sb');s.innerHTML='<span>'+m+'</span>'+(u?'<button id="su">برگرداندن</button>':'');s.classList.add('show');clearTimeout(sbT);sbT=setTimeout(function(){s.classList.remove('show')},7000);if(u)$('su').onclick=function(){u();s.classList.remove('show')}}
-function rb(){var b=$('addday');if(b){b.disabled=false;b.textContent='+ افزودن به امروز'}}
+function rb(){var m=$('dm')?$('dm').value:'';if($('dmc'))[].forEach.call($('dmc').children,function(b){b.classList.toggle('on',b.getAttribute('data-dm')===m)});var b=$('addday');if(b){b.disabled=false;b.textContent='+ افزودن به '+m}}
 function tsum(){var k=0;(diary[dkey(0)]||[]).forEach(function(e){k+=e.k||0});$('ts').textContent='امروز: '+fa(Math.round(k))+' از '+fa(GOAL)+' کیلوکالری'}
 $('ts').onclick=function(){setTab('dia')};
 var skipP=false,SH=['dov','ov','bov','sov','eov','rov','mov','aov','qov','wov'];
@@ -533,8 +539,11 @@ function markModes(){[].forEach.call($('modes').children,function(b){b.classList
 function setMode(m){MODE=m;CLASSIC=m==='classic';try{localStorage.setItem('ui-mode-v1',m)}catch(e){}document.body.classList.toggle('classic',CLASSIC);if(cat===FV)cat='همه';$('sov').classList.remove('show');markModes();setTab('foods');render()}
 $('modes').onclick=function(e){var m=e.target.getAttribute('data-m');if(m&&m!==MODE)setMode(m)};
 markModes();
-function fhint(){$('fhint').textContent='به‌ازای ۱۰۰ '+$('fu').value}
-$('fu').onchange=fhint;$('fx').onclick=function(){show(false)};
+function fsync(){$('fhint').textContent='به‌ازای ۱۰۰ '+$('fu').value;[].forEach.call($('fcc').children,function(b){b.classList.toggle('on',b.getAttribute('data-cv')===$('fc').value)});[].forEach.call($('fus').children,function(b){b.classList.toggle('on',b.getAttribute('data-uv')===$('fu').value)})}
+function fhint(){fsync();$('fmore').open=['fs','fsat','ffib','fna','fpw'].some(function(i){return $(i).value.trim()!==''})}
+$('fcc').addEventListener('click',function(e){var b=e.target.closest('button');if(b){$('fc').value=b.getAttribute('data-cv');fsync()}});
+$('fus').addEventListener('click',function(e){var b=e.target.closest('button');if(b){$('fu').value=b.getAttribute('data-uv');fsync()}});
+$('fu').onchange=fsync;$('fx').onclick=function(){show(false)};
 
 var RCS=null;
 function cleanRc(r){if(!r||!Array.isArray(r.items))return undefined;return{items:r.items.map(function(i){var v={};['k','cb','s','p','na','fat','sat','fib'].forEach(function(t){v[t]=+((i.v||{})[t])||0});return{id:String(i.id||'').replace(/[^\w-]/g,''),n:String(i.n||''),u:ov('fu',i.u),pw:+i.pw||0,v:v,nd:Array.isArray(i.nd)?i.nd.filter(function(k){return['s','sat','fib','na'].indexOf(k)>-1}):[],g:+i.g||0}}),final:+r.final||0,servings:+r.servings||1,salt:+r.salt||0}}
@@ -592,7 +601,7 @@ try{WATER=JSON.parse(localStorage.getItem('water-v1')||'{}');WEIGHT=JSON.parse(l
 function wsave(){try{localStorage.setItem('water-v1',JSON.stringify(WATER));localStorage.setItem('weight-v1',JSON.stringify(WEIGHT))}catch(e){}}
 function cleanMap(m,lo,hi){var o={};if(m&&typeof m==='object')Object.keys(m).forEach(function(k){var v=+m[k];if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&isFinite(v)&&v>=lo&&v<=hi)o[k]=v});return o}
 function autoMeal(){var h=new Date().getHours();return h<11?'صبحانه':h<16?'ناهار':h<21?'شام':'میان‌وعده'}
-function mealSel(){return '<label class="fl"><span class="lt">افزودن به وعده</span><select class="f" id="dm" aria-label="وعده">'+MEALS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'}
+function mealSel(){return '<div class="cc dmc" id="dmc" role="radiogroup" aria-label="وعده">'+MEALS.map(function(m){return '<button type="button" data-dm="'+m+'">'+MEMO[m]+' '+m+'</button>'}).join('')+'</div><select id="dm" style="display:none" tabindex="-1">'+MEALS.map(function(m){return '<option>'+m+'</option>'}).join('')+'</select>'}
 var GORD=['پلوها','خورشت‌ها و غذاهای اصلی','کباب، مرغ و ماهی','لبنیات و تخم‌مرغ','سالاد و سبزی','حبوبات','نان و غلات','میوه‌ها','نوشیدنی‌ها','مغزها، شیرینی و تنقلات','سایر'];
 function grp(f){var n=nz(f.n);
  if(f.c==='میوه')return GORD[7];
@@ -659,6 +668,8 @@ function rsStep(d){var v=Math.max(1,(num($('rsv').value)||1)+d);$('rsv').value=S
 $('rsm').onclick=function(){rsStep(-1)};$('rsp').onclick=function(){rsStep(1)};
 function fabLabel(){$('add').setAttribute('aria-label','افزودن (منو)')}
 var _sm=setMode;setMode=function(m){_sm(m);fabLabel()};fabLabel();
+$('det').addEventListener('click',function(e){var c=e.target.closest('[data-dm]');if(c){$('dm').value=c.getAttribute('data-dm');rb();return}
+ var d=e.target.closest('#dms,#dps');if(d){var v=(num($('am').value)||0)+(Number($('um').value)===0?10:1)*(d.id==='dps'?1:-1);if(v<0)v=0;$('am').value=String(Math.round(v*10)/10);upd();rb()}});
 var editId=null;
 function openEdit(id){var f=custom.filter(function(x){return x.id===id})[0];if(!f)return;editId=id;$('ft').textContent='ویرایش خوراکی';$('form').reset();$('fn').value=f.n;$('fc').value=f.c;$('fu').value=f.u;var m={fk:'k',fcb:'cb',fs:'s',fp:'p',fna:'na',ffat:'fat',fsat:'sat',ffib:'fib'};for(var i in m)$(i).value=f[m[i]]||0;$('fpw').value=f.pw||'';show(true)}
 initDB();
