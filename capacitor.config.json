@@ -1,5 +1,12 @@
 {
   "appId": "ir.caloriyab.app",
   "appName": "کالری‌یاب",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "showSpinner": false
+    }
+  }
 }

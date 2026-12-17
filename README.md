@@ -108,3 +108,15 @@ On the Foods screen, "Build a dish from a recipe" lets the user search ingredien
 ## Add menu, meals, water and weight
 
 The floating "+" button opens a circular menu: weight, water, "build from a recipe", the four meals (breakfast, lunch, dinner, snack) and "new food". Choosing a meal opens an add sheet with quick entry (calories only), a search box, tabs (all, favorites, frequent, mine) and an accordion grouped by food type. Each diary entry stores its meal; the Today page groups entries by meal with subtotals and shows a water counter (glasses) and a weight log. Water and weight are stored in `localStorage` and included in backups.
+
+## Water reminders and goal animation
+
+Settings has a "water reminder" switch with a morning and an evening time. On Android the app schedules local notifications for the next 14 days with the Capacitor Local Notifications plugin and cancels the rest of today's reminders once 8 glasses are logged. In a browser it shows an in-app reminder instead. Reaching 8 glasses plays a short confetti animation. Notification permission is requested at runtime (Android 13 and newer).
+
+## Categories
+
+Food categories: dishes, fruit, vegetables, legumes, protein products, nuts and dried fruit, drinks and snacks. They are used by the filter chips, the add-food form and the recipe builder.
+
+## Packaged products
+
+Category "packaged products" is separate from generic foods. A branded product stores `brand`, `pn` (product name), `pkw` (package size), `srv` (serving size), values per 100 g/ml and values per serving (`ps`). The add-food form converts between per-100 and per-serving entry. Units "serving" and "package" are available when logging. No branded data is bundled; entries come from the product label.
