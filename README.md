@@ -28,6 +28,7 @@ Nutrition values are approximate averages per 100 g or 100 ml and can differ by 
 
 ```
 www/index.html                    The whole app (HTML, CSS and JavaScript)
+plugins/kaloriyab-reminders/      Native Android plugin: AlarmManager reminders, boot restore, channels
 capacitor.config.json             Capacitor configuration
 package.json                      Dependencies
 .github/workflows/build-apk.yml   GitHub Actions workflow that builds the APK
@@ -52,7 +53,7 @@ Requirements: Node.js (LTS), JDK 21 and Android Studio.
 ```
 npm install
 npx cap add android
-npx cap sync android
+npx cap sync android   # also picks up plugins/kaloriyab-reminders
 npx cap open android
 ```
 
@@ -111,7 +112,7 @@ The floating "+" button opens a circular menu: weight, water, "build from a reci
 
 ## Water reminders and goal animation
 
-Settings has a "water reminder" switch with a morning and an evening time. On Android the app schedules local notifications for the next 14 days with the Capacitor Local Notifications plugin and cancels the rest of today's reminders once 8 glasses are logged. In a browser it shows an in-app reminder instead. Reaching 8 glasses plays a short confetti animation. Notification permission is requested at runtime (Android 13 and newer).
+Settings has a "water reminder" switch with a morning and an evening time. Reminders are **native Android scheduled notifications**: the app only *defines* them, and Android's `AlarmManager` delivers them, so they appear with the app closed, in the background, and after a reboot. See `docs/REMINDERS_ANDROID.md` for how it works and how to test it on a device. Reaching 8 glasses plays a short confetti animation and skips the rest of today's reminders (un-logging a glass brings them back). In a plain browser there are no reminders, because a web page cannot schedule system notifications.
 
 ## Categories
 

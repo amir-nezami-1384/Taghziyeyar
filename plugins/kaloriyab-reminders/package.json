@@ -1,0 +1,15 @@
+{
+  "name": "kaloriyab-reminders",
+  "version": "1.0.0",
+  "description": "Native Android scheduled local notifications (AlarmManager) for Kaloriyab",
+  "private": true,
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "@capacitor/core": ">=7.0.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}
