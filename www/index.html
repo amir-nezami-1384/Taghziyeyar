@@ -653,7 +653,8 @@ tick()})();
 <label class="swr"><span>یادآوری نوشیدن آب</span><input type="checkbox" class="tg" id="wron" aria-label="یادآوری نوشیدن آب"></label>
 <div class="wrt" id="wrt"><label class="rpf"><span>صبح</span><input class="f tm" type="time" id="wrm" value="10:00"></label><label class="rpf"><span>شب</span><input class="f tm" type="time" id="wrn" value="20:00"></label></div>
 <div class="note">اگر به ۸ لیوان نرسیده باشید، یک بار صبح و یک بار شب یادآوری می‌شود.</div>
-<button class="no" id="wrtest" style="display:none;min-height:3.2rem;padding:0 18px;border:0;border-radius:12px;font-weight:600">ارسال اعلان آزمایشی</button></div>
+<div class="note" id="wrdiag" role="status"></div>
+<button class="no" id="wrtest" style="min-height:3.2rem;padding:0 18px;border:0;border-radius:12px;font-weight:600">ارسال اعلان آزمایشی</button></div>
 <div class="btns"><button class="ok" id="sclose">بستن</button></div>
 </div></div>
 <div class="ov" id="bov"><div class="sheet" role="dialog" aria-label="ذخیره‌ی اطلاعات" aria-modal="true">
@@ -1095,6 +1096,13 @@ function wrSave(){try{localStorage.setItem('wr-v1',JSON.stringify(WR))}catch(e){
 var RM=null;try{if(NATIVE)RM=CAP.registerPlugin('KaloriyabReminders')}catch(e){}
 var WR_IDS=[1001,1002];
 function noop(){}
+function wrMsg(t){var d=document.getElementById('wrdiag');if(d)d.textContent=t}
+function wrErr(e){wrMsg('خطا: '+((e&&(e.message||e.errorMessage))||String(e)))}
+function wrDiag(){
+ if(!NATIVE){wrMsg('این نسخه در مرورگر اجرا شده؛ یادآور بومی فقط در برنامه‌ی اندروید کار می‌کند.');return}
+ var av=false;try{av=!!(CAP.isPluginAvailable&&CAP.isPluginAvailable('KaloriyabReminders'))}catch(e){}
+ if(!RM||!av){wrMsg('خطا: پلاگین یادآور در این نسخه‌ی برنامه نصب نیست (بیلد را بررسی کنید).');return}
+ RM.getStatus().then(function(s){wrMsg('اعلان: '+s.notifications+(s.channelBlocked?' (کانال بسته)':'')+' | آلارم دقیق: '+s.exactAlarm+' | اندروید API '+s.sdk)}).catch(wrErr)}
 function wrHM(v){var p=String(v).split(':');return{h:+p[0]||0,m:+p[1]||0}}
 function wrDefs(){var a=wrHM(WR.m),b=wrHM(WR.n);return[
  {id:1001,type:'daily',hour:a.h,minute:a.m,title:'کالری‌یاب',body:'صبح بخیر! امروز ۸ لیوان آب را فراموش نکنید 💧',target:'water',channel:'water'},
@@ -1110,7 +1118,7 @@ function wrPerms(ask){return RM.getStatus().then(function(s){
   return s})}
 function wrSchedule(ask){if(!RM)return;
  if(!WR.on){RM.cancel({ids:WR_IDS}).catch(noop);return}
- RM.schedule({reminders:wrDefs()}).then(wrSkip).then(function(){return wrPerms(!!ask)}).catch(noop)}
+ RM.schedule({reminders:wrDefs()}).then(wrSkip).then(function(){return wrPerms(!!ask)}).then(wrDiag).catch(wrErr)}
 /* tapping a notification opens the matching section */
 function openTarget(t){
  if(t==='water'||t==='diary'||t==='today')setTab('dia');else if(t==='foods')setTab('foods');
@@ -1123,6 +1131,12 @@ var _wa=waterAdd;waterAdd=function(k,d){var b=WATER[k]||0;_wa(k,d);if(k===dkey(0
 $('wron').checked=WR.on;$('wrm').value=WR.m;$('wrn').value=WR.n;$('wrt').className='wrt'+(WR.on?'':' off');
 function wrChange(){WR.on=$('wron').checked;$('wrt').className='wrt'+(WR.on?'':' off');if($('wrm').value)WR.m=$('wrm').value;if($('wrn').value)WR.n=$('wrn').value;wrSave();wrSchedule(true)}
 ['wron','wrm','wrn'].forEach(function(i){$(i).addEventListener('change',wrChange)});
+$('wrtest').onclick=function(){
+ if(!RM){wrDiag();snack('پلاگین یادآور در دسترس نیست.');return}
+ RM.requestNotificationPermission().then(function(s){
+  if(s.notifications!=='granted'){snack('ابتدا اجازه‌ی اعلان را فعال کنید.',function(){RM.openNotificationSettings().catch(noop)},'تنظیمات');return}
+  return RM.scheduleTest({seconds:10}).then(function(){snack('اعلان آزمایشی تا ۱۰ ثانیه دیگر ارسال می‌شود. می‌توانید برنامه را ببندید.')})}).then(wrDiag).catch(function(e){wrErr(e);snack('ارسال آزمایشی ناموفق بود.')})};
+wrDiag();
 if(RM){
  /* (re)register on start and whenever the app returns to the foreground (e.g. after granting exact alarms) - this only syncs definitions */
  var _wa2=0;try{_wa2=localStorage.getItem('wr-asked-v2')}catch(e){}
@@ -1130,10 +1144,6 @@ if(RM){
  document.addEventListener('visibilitychange',function(){if(!document.hidden)wrSchedule(false)});
  RM.addListener('reminderTapped',function(e){openTarget(e&&e.target)});
  window.kaloriReady=function(){RM.consumeLaunchTarget().then(function(r){if(r&&r.target)openTarget(r.target)}).catch(noop)};
- $('wrtest').style.display='block';
- $('wrtest').onclick=function(){RM.requestNotificationPermission().then(function(s){
-   if(s.notifications!=='granted'){snack('ابتدا اجازه‌ی اعلان را فعال کنید.',function(){RM.openNotificationSettings().catch(noop)},'تنظیمات');return}
-   return RM.scheduleTest({seconds:10}).then(function(){snack('اعلان آزمایشی تا ۱۰ ثانیه دیگر ارسال می‌شود. می‌توانید برنامه را ببندید.')})}).catch(noop)};
 }
 var PK='محصولات بسته‌بندی‌شده',FMODE='100';
 function cleanPs(o){if(!o||typeof o!=='object')return undefined;var r={};['k','cb','s','p','na','fat','sat','fib'].forEach(function(k){r[k]=+o[k]||0});return r}
