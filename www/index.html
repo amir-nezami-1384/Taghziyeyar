@@ -516,6 +516,78 @@ body:not(.classic) .swl{font-weight:600}
   body:not(.classic) .kcal{min-width:60px}
 }
 </style>
+<style id="classic-refined">
+/* =====================================================================
+   KALORIYAB · CLASSIC MODE · "CLASSIC REFINED" (presentation layer only)
+   Every rule is scoped to body.classic / .classic, so Modern Mode is
+   untouched. Delete this whole <style> block to restore the old look.
+   ===================================================================== */
+body.classic{--bg:#F5F6F0;--card:#FFFFFF;--chip:#E5EAD6;--accent:#527A55;--accent-d:#405C36;--on-accent:#FFFFFF;--line:#E3E5DB;--navbg:#EEF0E6;--text:#252C26;--muted:#697067;--fab:#456E49;--sh:0 2px 10px rgba(64,92,54,.09),0 1px 2px rgba(64,92,54,.06);--sh-nav:0 4px 18px rgba(64,92,54,.12),0 1px 3px rgba(64,92,54,.08)}
+@media (prefers-color-scheme:dark){body.classic{--bg:#151913;--card:#1F251B;--chip:#2F3B28;--accent:#9DBF8A;--accent-d:#C3DDB1;--on-accent:#14200F;--line:#313A2B;--navbg:#1A2016;--text:#EDF0E8;--muted:#B2B9A8;--fab:#9DBF8A;--sh:0 2px 10px rgba(0,0,0,.35);--sh-nav:0 4px 18px rgba(0,0,0,.45)}}
+
+/* layout rhythm (4 / 8 / 12 / 16) */
+body.classic main{--gut:16px;padding:12px var(--gut) calc(186px + env(safe-area-inset-bottom,0px));gap:12px}
+@media (max-width:360px){body.classic main{--gut:14px}}
+
+/* header */
+.classic .top{min-height:44px}
+.classic .top h1{font-size:1.75rem;line-height:1.3;font-weight:800;color:var(--text)}
+.classic .ph{font-size:1.5rem;line-height:1.3;margin:4px 0 0}
+.classic .ph2{font-size:1.1rem;margin-top:8px}
+
+/* search: white pill, soft shadow */
+.classic #q{height:54px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:27px;padding:0 54px 0 16px;font-size:1rem;color:var(--text);box-shadow:var(--sh);transition:border-color .15s ease,box-shadow .15s ease;
+ background-color:var(--card);background-repeat:no-repeat;background-position:right 18px center;background-size:22px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23405C36' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){.classic #q{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239DBF8A' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")}}
+.classic #q::placeholder{color:var(--muted);opacity:1}
+.classic #q:focus-visible{outline:none;border-color:var(--accent);box-shadow:var(--sh),0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* category chips: bleed to the screen edge so nothing looks clipped */
+.classic .chips{gap:8px;padding:4px var(--gut) 8px;margin-inline:calc(var(--gut) * -1);margin-block:-4px -6px;scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.classic .chips::-webkit-scrollbar{display:none}
+.classic .chip{min-height:46px;padding:0 18px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);border-radius:23px;background:var(--card);color:var(--text);box-shadow:var(--sh);font-size:.9375rem;font-weight:500;line-height:1.3;white-space:nowrap}
+.classic .chip.on{background:var(--chip);border-color:transparent;box-shadow:none;color:var(--accent-d);font-weight:700}
+
+/* recipe banner */
+.classic .rcb{min-height:50px;border:1.5px dashed var(--accent);border-radius:16px;background:color-mix(in srgb,var(--chip) 45%,transparent);color:var(--accent-d);font-size:.9375rem;font-weight:600}
+.classic .rce{display:none}
+.classic .rcb::before{content:"";display:inline-block;width:22px;height:22px;margin-inline-end:8px;vertical-align:-5px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14a4 4 0 01-1-7.7A5 5 0 0112 4a5 5 0 016 2.3A4 4 0 0117 14v5H7z'/%3E%3Cpath d='M7 16.5h10'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14a4 4 0 01-1-7.7A5 5 0 0112 4a5 5 0 016 2.3A4 4 0 0117 14v5H7z'/%3E%3Cpath d='M7 16.5h10'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* food cards */
+.classic #list{gap:10px!important}
+.classic .item{background:var(--card);border:0;border-radius:22px;box-shadow:var(--sh)}
+.classic .card{gap:14px;padding:14px 16px 14px 6px;min-height:0;border-radius:22px}
+.classic .card:active{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.classic .em{width:64px;height:64px;font-size:2rem}
+.classic .ct{gap:2px}
+.classic .ct b{font-size:1.125rem;font-weight:700;line-height:1.45;color:var(--text)}
+.classic .ct>span{display:block;font-size:.8125rem;line-height:1.6;color:var(--muted)}
+.classic .ct .sv{display:block;margin-top:1px;white-space:nowrap}
+.classic .star{width:48px;height:48px;min-height:0;flex:none;margin-inline-end:6px;border-radius:50%;color:var(--accent-d)}
+.classic .star svg{width:26px;height:26px}
+.classic .star[aria-pressed="true"]{color:var(--accent-d)}
+
+/* add-food floating button: deep green, centred plus, floats above the nav pill */
+.classic .fab{width:60px;height:60px;border-radius:24px;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(102px + env(safe-area-inset-bottom,0px));background:var(--fab);color:var(--on-accent);box-shadow:0 6px 16px rgba(30,50,30,.26),0 1px 3px rgba(30,50,30,.18)}
+.classic .fab::before{content:"";display:block;width:24px;height:24px;font-size:0;line-height:0;
+ background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}
+
+/* bottom navigation: floating rounded bar, selected item gets a soft pill + green indicator */
+.classic .tabs{inset-inline:12px;max-width:496px;margin-inline:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:28px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--sh-nav)}
+.classic .tabs button{position:relative;min-height:64px!important;border-radius:22px;gap:4px;font-size:.8125rem;font-weight:500;line-height:1.3;color:var(--text)}
+.classic .tabs button.on{background:var(--chip)!important;color:var(--accent-d);font-weight:700}
+.classic .tabs button.on::after{content:"";position:absolute;bottom:5px;left:32%;right:32%;height:3px;border-radius:2px;background:var(--accent)}
+.classic .tabs .ic{width:auto;height:32px;border-radius:0;background:none!important}
+.classic .tabs .ic svg{width:24px;height:24px}
+
+/* other Classic screens (diary etc.) share the same tokens */
+.classic .dn,.classic .chart,.classic .en{border:0;border-radius:18px;box-shadow:var(--sh)}
+.classic .sc{border-radius:18px;padding:14px 16px}
+.classic .sc b{font-size:2rem}
+</style>
 </head>
 <body>
 <div id="ks" role="presentation" aria-hidden="true"><div class="ks-glow"></div><div class="ks-stage"><svg class="ks-rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle class="tr" cx="200" cy="235" r="186" pathLength="100"/><circle class="rg r1" cx="200" cy="235" r="186" pathLength="100"/><circle class="rg r2" cx="200" cy="235" r="173" pathLength="100"/><circle class="rg r3" cx="200" cy="235" r="160" pathLength="100"/></svg><svg class="ks-mark" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
@@ -584,7 +656,7 @@ tick()})();
 <button class="ts" id="ts"></button>
 <input id="q" type="search" enterkeyhint="search" class="search" aria-label="جستجو" placeholder="جستجوی خوراکی یا نوشیدنی…">
 <div class="chips" id="chips"></div>
-<button class="rcb" id="rcb">🍲 ساخت غذا از روی دستور</button>
+<button class="rcb" id="rcb"><span class="rce">🍲</span> ساخت غذا از روی دستور</button>
 <div id="list" style="display:flex;flex-direction:column;gap:12px"></div>
 <div id="dia" style="display:none;flex-direction:column;gap:12px"></div>
 </main>
@@ -654,7 +726,6 @@ tick()})();
 <label class="swr"><span>یادآوری نوشیدن آب</span><input type="checkbox" class="tg" id="wron" aria-label="یادآوری نوشیدن آب"></label>
 <div class="wrt" id="wrt"><label class="rpf"><span>صبح</span><input class="f tm" type="time" id="wrm" value="10:00"></label><label class="rpf"><span>شب</span><input class="f tm" type="time" id="wrn" value="20:00"></label></div>
 <div class="note">اگر به ۸ لیوان نرسیده باشید، یک بار صبح و یک بار شب یادآوری می‌شود.</div>
-<div class="note" id="wrdiag" role="status"></div>
 </div>
 <div class="btns"><button class="ok" id="sclose">بستن</button></div>
 </div></div>
@@ -915,7 +986,7 @@ function renderC(){
  $('chips').innerHTML=cs.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join('');
  var items=all().filter(function(f){return(fav?favs.indexOf(f.id)>-1:(cat==='همه'||f.c===cat))&&key(f).indexOf(nq)>-1});
  LT=items.length;items=items.slice(0,LIM);
- var h=items.map(function(f){var fv=favs.indexOf(f.id)>-1,u=f.u==='گرم'?'g':'ml';return '<div class="item"><button class="card" data-id="'+f.id+'"><span class="em" aria-hidden="true">'+emo(f)+'</span><span class="ct"><b dir="auto">'+esc(f.n)+'</b><span>'+fa(f.k)+' کیلوکالری • '+fa(f.p)+u+' پروتئین / ۱۰۰'+u+'</span></span></button><button class="star" data-fav="'+f.id+'" aria-pressed="'+fv+'" aria-label="مورد علاقه: '+esc(f.n)+'"><svg viewBox="0 0 24 24" width="30" height="30" fill="'+(fv?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg></button></div>'}).join('');
+ var h=items.map(function(f){var fv=favs.indexOf(f.id)>-1,u=f.u==='گرم'?'g':'ml';return '<div class="item"><button class="card" data-id="'+f.id+'"><span class="em" aria-hidden="true">'+emo(f)+'</span><span class="ct"><b dir="auto">'+esc(f.n)+'</b><span>'+fa(f.k)+' کیلوکالری • '+fa(f.p)+u+' پروتئین / <span class="sv">۱۰۰'+u+'</span></span></span></button><button class="star" data-fav="'+f.id+'" aria-pressed="'+fv+'" aria-label="مورد علاقه: '+esc(f.n)+'"><svg viewBox="0 0 24 24" width="30" height="30" fill="'+(fv?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg></button></div>'}).join('');
  if(!items.length)h='<div class="empty">'+(fav?'هنوز علاقه‌مندی‌ای ثبت نکرده‌اید. روی قلب کنار هر خوراکی بزنید.':'چیزی پیدا نشد. می‌توانید خودتان اضافه کنید.')+(q&&!fav?'<br><button class="nf" id="nfadd">افزودن «'+esc(q)+'»</button>':'')+'</div>';
  if(LT>LIM)h+='<button class="nf" id="more" style="width:100%">نمایش بیشتر ('+fa(LT-LIM)+' مورد دیگر)</button>';
  $('list').innerHTML=h}
@@ -1103,7 +1174,7 @@ function wrSave(){try{localStorage.setItem('wr-v1',JSON.stringify(WR))}catch(e){
 var RM=null;try{if(NATIVE)RM=plug('KaloriyabReminders')}catch(e){}
 var WR_IDS=[1001,1002];
 function noop(){}
-function wrMsg(t){var d=document.getElementById('wrdiag');if(d)d.textContent=t}
+function wrMsg(t){}
 function wrErr(e){wrMsg('خطا: '+((e&&(e.message||e.errorMessage))||String(e)))}
 function wrInfo(){return ' [cap:'+(window.Capacitor?1:0)+' bridge:'+(window.androidBridge?1:0)+' reg:'+(CAP.registerPlugin?1:0)+' plat:'+(CAP.getPlatform?CAP.getPlatform():'-')+']'}
 function wrDiag(){
