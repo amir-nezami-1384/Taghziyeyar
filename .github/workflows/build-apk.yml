@@ -28,6 +28,10 @@ jobs:
           }
           EOT
       - run: npm install
+      - name: Add Capacitor JS runtime to web assets
+        run: |
+          ls node_modules/@capacitor/core/dist | head -40
+          if [ -f node_modules/@capacitor/core/dist/capacitor.js ]; then cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js; else echo "::warning::capacitor.js not found in @capacitor/core/dist"; fi
       - run: npx cap add android
       - name: Generate app icons (optional)
         continue-on-error: true

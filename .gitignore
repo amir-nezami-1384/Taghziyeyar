@@ -2,3 +2,4 @@ node_modules
 /android
 *.jks
 ks.txt
+/www/capacitor.js

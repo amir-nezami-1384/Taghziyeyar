@@ -52,6 +52,7 @@ Requirements: Node.js (LTS), JDK 21 and Android Studio.
 
 ```
 npm install
+cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js   # Capacitor JS runtime (the page needs it to detect Android)
 npx cap add android
 npx cap sync android   # also picks up plugins/kaloriyab-reminders
 npx cap open android

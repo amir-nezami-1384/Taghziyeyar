@@ -558,6 +558,7 @@ body:not(.classic) .swl{font-weight:600}
 <g class="ks-bit b3"><circle cx="70" cy="210" r="10" fill="url(#ksBroc)"/><circle cx="84" cy="203" r="11" fill="url(#ksBroc)"/><circle cx="78" cy="217" r="10" fill="url(#ksBroc)"/><path d="M74 224l4 12 5-12z" fill="#8CB65A"/></g>
 <g class="ks-bit b4"><circle cx="338" cy="196" r="12" fill="url(#ksCarrot)"/><circle cx="338" cy="196" r="5.5" fill="#FFD9A0" opacity=".8"/><circle cx="338" cy="196" r="12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/></g>
 </svg></div><div class="ks-name">کالری‌یاب</div><div class="ks-tag">سلامتی از انتخاب‌های کوچک شروع می‌شود</div><div class="ks-load"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14"/></svg></div></div>
+<script src="capacitor.js"></script>
 <script>
 (function(){var ks=document.getElementById('ks');if(!ks)return;
 var t0=Date.now(),MIN=3200,WAIT=3800,MAX=8000,ready=false,gone=false,P=null;
@@ -882,12 +883,18 @@ function initDB(){
   go()
  }).catch(function(){IDB=null;go()})
 }
-var BIG=200000,CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+var BIG=200000,CAP=window.Capacitor||{},
+NATIVE=!!((CAP.isNativePlatform&&CAP.isNativePlatform())||(CAP.getPlatform&&CAP.getPlatform()!=='web')||window.androidBridge);
+/* get a native plugin even if Capacitor's JS runtime is incomplete */
+function plug(n){try{if(CAP.registerPlugin)return CAP.registerPlugin(n)}catch(e){}
+ if(CAP.Plugins&&CAP.Plugins[n])return CAP.Plugins[n];
+ if(CAP.nativePromise)return new Proxy({},{get:function(_,m){if(m==='then')return undefined;if(m==='addListener')return function(){return Promise.resolve({remove:noop})};return function(o){return CAP.nativePromise(n,m,o||{})}}});
+ return null}
 function bname(){var d=new Date();return 'kaloriyab-backup-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.json'}
 function exportFile(){
  var s=bk(),n=bname();$('bm').textContent='در حال آماده‌سازی…';
  if(NATIVE){
-  var FS=CAP.registerPlugin('Filesystem'),SH=CAP.registerPlugin('Share');
+  var FS=plug('Filesystem'),SH=plug('Share');
   FS.writeFile({path:n,data:s,directory:'CACHE',encoding:'utf8'}).then(function(r){return SH.share({title:'پشتیبان کالری‌یاب',dialogTitle:'ذخیره‌ی پشتیبان',url:r.uri})}).then(function(){$('bm').textContent='فایل پشتیبان آماده شد ✓ آن را جای امنی ذخیره کنید.'}).catch(function(e){var m=String(e&&e.message||e);$('bm').textContent=/cancel/i.test(m)?'':'ذخیره‌ی فایل ممکن نشد.'});
  }else{
   var u=URL.createObjectURL(new Blob([s],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
@@ -1093,15 +1100,16 @@ try{var _w=JSON.parse(localStorage.getItem('wr-v1')||'null');if(_w&&typeof _w===
 function wrSave(){try{localStorage.setItem('wr-v1',JSON.stringify(WR))}catch(e){}}
 /* Reminders are scheduled and delivered by Android itself (AlarmManager via the native KaloriyabReminders plugin).
    JS only *defines* them; nothing here triggers a notification, so they fire with the app closed and after reboot. */
-var RM=null;try{if(NATIVE)RM=CAP.registerPlugin('KaloriyabReminders')}catch(e){}
+var RM=null;try{if(NATIVE)RM=plug('KaloriyabReminders')}catch(e){}
 var WR_IDS=[1001,1002];
 function noop(){}
 function wrMsg(t){var d=document.getElementById('wrdiag');if(d)d.textContent=t}
 function wrErr(e){wrMsg('خطا: '+((e&&(e.message||e.errorMessage))||String(e)))}
+function wrInfo(){return ' [cap:'+(window.Capacitor?1:0)+' bridge:'+(window.androidBridge?1:0)+' reg:'+(CAP.registerPlugin?1:0)+' plat:'+(CAP.getPlatform?CAP.getPlatform():'-')+']'}
 function wrDiag(){
- if(!NATIVE){wrMsg('این نسخه در مرورگر اجرا شده؛ یادآور بومی فقط در برنامه‌ی اندروید کار می‌کند.');return}
- var av=false;try{av=!!(CAP.isPluginAvailable&&CAP.isPluginAvailable('KaloriyabReminders'))}catch(e){}
- if(!RM||!av){wrMsg('خطا: پلاگین یادآور در این نسخه‌ی برنامه نصب نیست (بیلد را بررسی کنید).');return}
+ if(!NATIVE){wrMsg('برنامه خودش را اندروید بومی تشخیص نداد؛ یادآور فقط در برنامه‌ی اندروید کار می‌کند.'+wrInfo());return}
+ var av=true;try{if(CAP.isPluginAvailable)av=!!CAP.isPluginAvailable('KaloriyabReminders')}catch(e){}
+ if(!RM||!av){wrMsg('خطا: پلاگین یادآور در این نسخه‌ی برنامه نصب نیست (بیلد را بررسی کنید).'+wrInfo());return}
  RM.getStatus().then(function(s){wrMsg('اعلان: '+s.notifications+(s.channelBlocked?' (کانال بسته)':'')+' | آلارم دقیق: '+s.exactAlarm+' | اندروید API '+s.sdk)}).catch(wrErr)}
 function wrHM(v){var p=String(v).split(':');return{h:+p[0]||0,m:+p[1]||0}}
 function wrDefs(){var a=wrHM(WR.m),b=wrHM(WR.n);return[
