@@ -84,7 +84,7 @@ The workflow always builds a debug APK. If these repository secrets exist, it al
 - `KEY_PASSWORD`
 - `KEY_ALIAS`
 
-Always sign updates with the same keystore and the same `appId`. Android only installs an update over an existing app when both match, and this is what keeps user data after an update. The version code is set automatically from the workflow run number. Never commit the keystore to the repository and keep several backups of it.
+Always sign updates with the same keystore and the same `appId`. Android only installs an update over an existing app when both match, and this is what keeps user data after an update. The version name (what users see) comes from `version` in `package.json`; change it by hand for each release. The version code (the internal number the store compares) is set automatically from the workflow run number and always increases. Never commit the keystore to the repository and keep several backups of it.
 
 ## Food data
 

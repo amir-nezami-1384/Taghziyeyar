@@ -36,7 +36,7 @@ RM.schedule({reminders: [
 ## Testing on a device (USB debugging on)
 
 1. Install the APK and open the app once. Settings, then switch on "water reminder", and allow notifications (and "Alarms & reminders" if asked).
-2. **App closed:** tap "ارسال اعلان آزمایشی", then immediately swipe the app away from recents and lock the phone. A notification should appear after about 10 seconds. Tapping it opens the Today tab.
+2. **App closed:** the in-app test button was removed for the store release. Use step 4 (set the morning time 2 minutes ahead) and close the app. A notification should appear on time. Tapping it opens the Today tab.
 3. Confirm the alarms exist without opening the app: `adb shell dumpsys alarm | grep -B2 -A8 ir.caloriyab.app` (look for the `ir.caloriyab.reminders.FIRE` entries with `RTC_WAKEUP`).
 4. **Daily time:** set the morning time 2 minutes ahead, close the app, wait.
 5. **Reboot:** `adb reboot`, unlock the phone once and do **not** open the app. Re-run the `dumpsys alarm` command: the alarms are back, and a reminder due after the reboot still fires. (On an emulator or rooted device you can also run `adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -p ir.caloriyab.app`.)

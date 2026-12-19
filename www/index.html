@@ -655,7 +655,7 @@ tick()})();
 <div class="wrt" id="wrt"><label class="rpf"><span>صبح</span><input class="f tm" type="time" id="wrm" value="10:00"></label><label class="rpf"><span>شب</span><input class="f tm" type="time" id="wrn" value="20:00"></label></div>
 <div class="note">اگر به ۸ لیوان نرسیده باشید، یک بار صبح و یک بار شب یادآوری می‌شود.</div>
 <div class="note" id="wrdiag" role="status"></div>
-<button class="no" id="wrtest" style="min-height:3.2rem;padding:0 18px;border:0;border-radius:12px;font-weight:600">ارسال اعلان آزمایشی</button></div>
+</div>
 <div class="btns"><button class="ok" id="sclose">بستن</button></div>
 </div></div>
 <div class="ov" id="bov"><div class="sheet" role="dialog" aria-label="ذخیره‌ی اطلاعات" aria-modal="true">
@@ -1139,11 +1139,7 @@ var _wa=waterAdd;waterAdd=function(k,d){var b=WATER[k]||0;_wa(k,d);if(k===dkey(0
 $('wron').checked=WR.on;$('wrm').value=WR.m;$('wrn').value=WR.n;$('wrt').className='wrt'+(WR.on?'':' off');
 function wrChange(){WR.on=$('wron').checked;$('wrt').className='wrt'+(WR.on?'':' off');if($('wrm').value)WR.m=$('wrm').value;if($('wrn').value)WR.n=$('wrn').value;wrSave();wrSchedule(true)}
 ['wron','wrm','wrn'].forEach(function(i){$(i).addEventListener('change',wrChange)});
-$('wrtest').onclick=function(){
- if(!RM){wrDiag();snack('پلاگین یادآور در دسترس نیست.');return}
- RM.requestNotificationPermission().then(function(s){
-  if(s.notifications!=='granted'){snack('ابتدا اجازه‌ی اعلان را فعال کنید.',function(){RM.openNotificationSettings().catch(noop)},'تنظیمات');return}
-  return RM.scheduleTest({seconds:10}).then(function(){snack('اعلان آزمایشی تا ۱۰ ثانیه دیگر ارسال می‌شود. می‌توانید برنامه را ببندید.')})}).then(wrDiag).catch(function(e){wrErr(e);snack('ارسال آزمایشی ناموفق بود.')})};
+
 wrDiag();
 if(RM){
  /* (re)register on start and whenever the app returns to the foreground (e.g. after granting exact alarms) - this only syncs definitions */
